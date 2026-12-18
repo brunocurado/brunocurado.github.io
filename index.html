@@ -268,8 +268,8 @@ html[data-theme="light"] .hero-h1 .grad{background:linear-gradient(92deg,#1f2328
 .repo-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; margin-bottom:8px}
 @media (max-width:760px){ .repo-grid{grid-template-columns:minmax(0,1fr)} .repo-card{min-width:0} .rc-name{white-space:normal} }
 .repo-card{border:1px solid var(--border); border-radius:var(--radius); background:var(--bg); padding:16px; display:flex; flex-direction:column; gap:8px;
-  transition:transform .2s ease, border-color .2s ease, background .2s ease}
-.repo-card:hover{transform:translateY(-2px); border-color:var(--accent); background:var(--bg-subtle)}
+  transition:border-color .2s ease, background .2s ease, box-shadow .2s ease}
+.repo-card:hover{border-color:var(--accent); background:var(--bg-subtle); box-shadow:0 4px 14px rgba(0,0,0,.28)}
 .rc-top{display:flex; align-items:center; gap:8px; min-width:0; flex-wrap:nowrap}
 .rc-top .oct{color:var(--fg-muted)}
 .rc-name{font-weight:600; font-size:15px; color:var(--accent); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:0 1 auto}
@@ -1714,6 +1714,9 @@ import * as THREE from './lib/three.module.min.js';
   var mat = new THREE.MeshStandardMaterial({ roughness: 0.62, metalness: 0.12 });
   var mesh = new THREE.InstancedMesh(geo, mat, counts.length);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  // wider invisible pick mesh: hovering between blocks still snaps to the nearest block
+  var pick = new THREE.InstancedMesh(new THREE.BoxGeometry(0.60, 1, 0.60), new THREE.MeshBasicMaterial({ visible: false }), counts.length);
+  pick.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
   var PAL = {
     dark:  ['#1f2a33', '#0e4429', '#006d32', '#26a641', '#39d353'],
@@ -1753,8 +1756,17 @@ import * as THREE from './lib/three.module.min.js';
       dummy.scale.set(1, h, 1);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
+      // pick box: at least 0.5 tall (and 0.60 wide) — so flat days and the gaps between blocks still answer
+      var ph = Math.max(h, 0.5);
+      dummy.position.y = ph / 2;
+      dummy.scale.set(1, ph, 1);
+      dummy.updateMatrix();
+      pick.setMatrixAt(i, dummy.matrix);
     }
     mesh.instanceMatrix.needsUpdate = true;
+    pick.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+    pick.computeBoundingSphere();
   }
 
   var plateMat = new THREE.MeshStandardMaterial({ color: 0x0d1a22, roughness: 0.9, metalness: 0.05, transparent: true, opacity: 0.85 });
@@ -1765,6 +1777,7 @@ import * as THREE from './lib/three.module.min.js';
   grid.position.y = -0.02; grid.material.transparent = true; grid.material.opacity = 0.45;
   city.add(grid);
   city.add(mesh);
+  city.add(pick);
 
   applySkyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
   setHeights(reduceMotion ? 1 : 0);
@@ -1784,6 +1797,7 @@ import * as THREE from './lib/three.module.min.js';
   var targetRot = 0, curRot = 0;
   var pointerX = 0, pointerY = 0, curPX = 0, curPY = 0;
   var inView = true, t0 = performance.now();
+  var hovering = false;
   var clock = { t: 0 };
 
   if (!reduceMotion) {
@@ -1802,12 +1816,14 @@ import * as THREE from './lib/three.module.min.js';
   var startDate = new Date((D.contrib.start || '2025-12-14') + 'T00:00:00');
   function fmt(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
   canvas.addEventListener('pointermove', function (ev) {
+    hovering = true;
     var r = wrap.getBoundingClientRect();
     var x = ev.clientX - r.left, y = ev.clientY - r.top;
     ndc.x = (x / r.width) * 2 - 1; ndc.y = -(y / r.height) * 2 + 1;
-    pointerX = ndc.x; pointerY = ndc.y;
+    camera.updateMatrixWorld();
+    city.updateMatrixWorld(true);
     ray.setFromCamera(ndc, camera);
-    var hits = ray.intersectObject(mesh, false);
+    var hits = ray.intersectObject(pick, false);
     if (hits.length && hits[0].instanceId !== undefined && prog > 0.98) {
       var id = hits[0].instanceId;
       var d = new Date(startDate.getTime() + id * 86400000);
@@ -1820,7 +1836,7 @@ import * as THREE from './lib/three.module.min.js';
       }
     } else if (tip) tip.classList.remove('on');
   });
-  canvas.addEventListener('pointerleave', function () { if (tip) tip.classList.remove('on'); pointerX = 0; pointerY = 0; });
+  canvas.addEventListener('pointerleave', function () { hovering = false; if (tip) tip.classList.remove('on'); });
 
   var io = new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; if (inView) t0 = performance.now(); }, { threshold: 0.01 });
   io.observe(wrap);
@@ -1839,13 +1855,14 @@ import * as THREE from './lib/three.module.min.js';
     requestAnimationFrame(frame);
     if (!inView || reduceMotion) return;
     var t = (now - t0) / 1000;
-    targetRot = Math.sin(t * 0.23) * 0.38 + pointerX * 0.28;
-    curRot += (targetRot - curRot) * 0.045;
-    curPX += (pointerX - curPX) * 0.05;
-    curPY += (pointerY - curPY) * 0.05;
-    city.rotation.y = curRot;
-    camera.position.set(Math.sin(curRot) * 6, baseCam.y - curPY * 3.5, baseCam.z);
-    camera.lookAt(0, 1.6, 0);
+    if (!hovering) {
+      // gentle sway — frozen while the pointer is on the canvas so the blocks stay put under the cursor
+      targetRot = Math.sin(t * 0.23) * 0.30;
+      curRot += (targetRot - curRot) * 0.045;
+      city.rotation.y = curRot;
+      camera.position.set(Math.sin(curRot) * 6, baseCam.y, baseCam.z);
+      camera.lookAt(0, 1.6, 0);
+    }
     if (prog > 0.02) renderOnce();
   }
   resize();
