@@ -786,6 +786,16 @@ html[data-theme="light"] .palette-backdrop{background:rgba(31,35,40,.35)}
               <article class="repo-card rv">
                 <div class="rc-top">
                   <svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/></svg>
+                  <span class="rc-name" style="color:var(--fg)">Pump-ML V3</span>
+                  <span class="pill">Private</span>
+                </div>
+                <p class="rc-desc">Solana trading system: real-time FastAPI backend — PostgreSQL, gRPC/Yellowstone streams, Jito bundles — with an ML confidence scorer, Prometheus/Grafana observability and a SwiftUI macOS cockpit.</p>
+                <div class="rc-meta"><span class="rc-lang"><i style="background:#3572A5"></i>Python</span><span class="rc-lang"><i style="background:#F05138"></i>Swift</span><span>2026</span></div>
+              </article>
+
+              <article class="repo-card rv">
+                <div class="rc-top">
+                  <svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/></svg>
                   <span class="rc-name" style="color:var(--fg)">Hermes harness + memory-hub</span>
                   <span class="pill">Private</span>
                 </div>
@@ -803,15 +813,7 @@ html[data-theme="light"] .palette-backdrop{background:rgba(31,35,40,.35)}
                 <div class="rc-meta"><span class="rc-lang"><i style="background:#8b949e"></i>C++ · Metal</span><span>2026</span></div>
               </article>
 
-              <article class="repo-card rv">
-                <div class="rc-top">
-                  <svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/></svg>
-                  <span class="rc-name" style="color:var(--fg)">Personal voice AI</span>
-                  <span class="pill">Private</span>
-                </div>
-                <p class="rc-desc">Fully local voice loop on a MacBook: speech → Whisper on MLX → LLM → TTS on MLX. No cloud in the path.</p>
-                <div class="rc-meta"><span class="rc-lang"><i style="background:#3572A5"></i>Python</span><span>2026</span></div>
-              </article>
+              
 
               <article class="repo-card rv">
                 <div class="rc-top">
@@ -841,15 +843,17 @@ html[data-theme="light"] .palette-backdrop{background:rgba(31,35,40,.35)}
             <!-- STACK -->
             <h2 id="stack">Stack</h2>
             <div class="topics">
-              <span class="topic">agents</span><span class="topic">llm-tooling</span><span class="topic">macos</span><span class="topic">swift</span><span class="topic">electron</span><span class="topic">tauri</span><span class="topic">python</span><span class="topic">rust</span><span class="topic">c++</span><span class="topic">typescript</span><span class="topic">three.js</span><span class="topic">gsap</span><span class="topic">liquid-glass</span><span class="topic">security</span><span class="topic">automation</span><span class="topic">linux</span><span class="topic">docker</span>
+              <span class="topic">agents</span><span class="topic">llm-tooling</span><span class="topic">macos</span><span class="topic">swift</span><span class="topic">electron</span><span class="topic">tauri</span><span class="topic">python</span><span class="topic">rust</span><span class="topic">c++</span><span class="topic">typescript</span><span class="topic">three.js</span><span class="topic">gsap</span><span class="topic">liquid-glass</span><span class="topic">security</span><span class="topic">automation</span><span class="topic">linux</span><span class="topic">docker</span><span class="topic">fastapi</span><span class="topic">postgres</span><span class="topic">grpc</span><span class="topic">solana</span>
             </div>
             <div class="stack-groups">
               <div class="rv"><h3>Agents &amp; LLM</h3><p class="muted" style="font-size:13.5px;margin:0">Agent harnesses · subagents · skills · MCP · memory &amp; recall · context engineering · tool design · Claude Code · OpenCode</p></div>
-              <div class="rv"><h3>Languages</h3><p class="muted" style="font-size:13.5px;margin:0">Swift · Python · TypeScript / JavaScript · Rust · C / C++ · Objective-C · SQL · Bash / zsh · HTML / CSS</p></div>
+              <div class="rv"><h3>Languages</h3><p class="muted" style="font-size:13.5px;margin:0">Swift · Python · TypeScript / JavaScript · Rust · C / C++ · Objective-C · SQL · PL/pgSQL · Bash / zsh · HTML / CSS</p></div>
               <div class="rv"><h3>macOS &amp; native</h3><p class="muted" style="font-size:13.5px;margin:0">SwiftUI · AppKit · Electron · Tauri 2 · WKWebView · Metal · launchd · code signing · Keychain · notarisation</p></div>
-              <div class="rv"><h3>AI infra &amp; models</h3><p class="muted" style="font-size:13.5px;margin:0">llama.cpp · GGUF · MLX · Whisper (ASR) · TTS · vLLM · Ollama · NVIDIA NIM · embeddings</p></div>
+              <div class="rv"><h3>AI infra &amp; models</h3><p class="muted" style="font-size:13.5px;margin:0">llama.cpp · GGUF · MLX · Whisper (ASR) · TTS · vLLM · Ollama · NVIDIA NIM · embeddings · scikit-learn</p></div>
               <div class="rv"><h3>Web &amp; design</h3><p class="muted" style="font-size:13.5px;margin:0">HTML / CSS · Liquid Glass · Vue · Three.js · GSAP · Lenis · responsive UI · accessibility</p></div>
-              <div class="rv"><h3>Infra &amp; ops</h3><p class="muted" style="font-size:13.5px;margin:0">Linux VPS · Docker · systemd · SSH · GitHub Actions · GitHub Pages · Vercel · Playwright / CDP</p></div>
+              <div class="rv"><h3>Data &amp; backend</h3><p class="muted" style="font-size:13.5px;margin:0">FastAPI · Pydantic · SQLAlchemy · Alembic · PostgreSQL · DuckDB · asyncpg</p></div>
+              <div class="rv"><h3>On-chain</h3><p class="muted" style="font-size:13.5px;margin:0">Solana RPC · gRPC Yellowstone · Jito bundles · solders · solana-py · PumpPortal WS</p></div>
+              <div class="rv"><h3>Infra &amp; ops</h3><p class="muted" style="font-size:13.5px;margin:0">Linux VPS · Docker · Docker Compose · systemd · SSH · Prometheus · Grafana · Alertmanager · GitHub Actions · GitHub Pages · Vercel · Playwright / CDP</p></div>
               <div class="rv"><h3>Security</h3><p class="muted" style="font-size:13.5px;margin:0">OSINT · pentest tooling · reverse engineering (asar, sourcemaps) · malware analysis</p></div>
               <div class="rv"><h3>Product &amp; growth</h3><p class="muted" style="font-size:13.5px;margin:0">SEO · Google Ads · Meta Ads · CRM · e-commerce · content &amp; social</p></div>
               <div class="rv"><h3>Customer ops</h3><p class="muted" style="font-size:13.5px;margin:0">Zendesk · Slack · Confluence · QA checklists · multilingual support (PT / EN / ES · FR guests via translator)</p></div>
@@ -1122,7 +1126,7 @@ html[data-theme="light"] .palette-backdrop{background:rgba(31,35,40,.35)}
     <div class="list-head">
       <div class="filters"><span class="on"><svg class="oct" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>Commits on main</span></div>
       <span class="spacer"></span>
-      <span class="muted" style="font-size:12px;font-family:var(--mono)">9 milestones · 2019 → 2026</span>
+      <span class="muted" style="font-size:12px;font-family:var(--mono)">10 milestones · 2019 → 2026</span>
     </div>
     <div class="commit-list" id="commitList"></div>
   </section>
@@ -1536,6 +1540,7 @@ html[data-theme="light"] .palette-backdrop{background:rgba(31,35,40,.35)}
   var COMMITS = [
     { hash:'a1c9f02', date:'2026-12-18', msg:'feat: rebuild TWG Audit Tool for Apple silicon — Electron 45 · arm64', tag:'HEAD → main' },
     { hash:'7b3e4d1', date:'2026-12-08', msg:'feat: memory-hub — the recall layer for Hermes' },
+    { hash:'e3f5a17', date:'2026-05-10', msg:'feat: Pump-ML V3 — Solana trading system: gRPC streams, Jito, ML scorer, SwiftUI cockpit', tag:'private' },
     { hash:'c2d8a90', date:'2026-11-27', msg:'feat: Estúdio WOW — Tauri 2 + Rust site builder with Liquid Glass' },
     { hash:'5e0f1b6', date:'2026-03-22', msg:'feat: NvidiaAIStudio — native macOS AI coding assistant (Swift)' },
     { hash:'9a7c2e4', date:'2026-03-02', msg:'chore: join TalentWorldGroup — support @ Holidu', tag:'tag: work' },
